@@ -16,4 +16,17 @@ class Ticket extends Model
     public function room() { return $this->belongsTo(Room::class); }
     public function category() { return $this->belongsTo(Category::class); }
     public function statusHistories() { return $this->hasMany(StatusHistory::class)->latest(); }
+
+    public static function statusLabel(string $status): string
+    {
+        return match ($status) {
+            'new' => 'Новая',
+            'in_progress' => 'В работе',
+            'completed' => 'Выполнена',
+            'rejected' => 'Отклонена',
+            'canceled' => 'Отменена',
+            default => $status,
+        };
+    }
 }
+
